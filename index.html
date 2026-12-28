@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>Elteszem</title>
+<style>
+:root{color-scheme:light dark;--hatter:#EEF0F2;--tx:#15171A;--hal:#565C64}
+@media(prefers-color-scheme:dark){:root{--hatter:#0B0D0F;--tx:#F6F7F8;--hal:#A9AFB7}}
+body{margin:0;background:var(--hatter);color:var(--tx);font:17px/1.5 system-ui,sans-serif}
+main{max-width:34em;margin:0 auto;padding:48px 22px}
+h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:19px;margin:30px 0 6px}
+p{margin:0 0 10px}.halk{color:var(--hal)}
+a.gomb{display:block;text-align:center;text-decoration:none;font-weight:650;color:#2B1400;background:linear-gradient(170deg,#FFC65A,#F49A1E);border-radius:29px;padding:16px 18px;margin:24px 0}
+</style></head>
+<body>
+<main id="vissza" hidden><h1 id="cim"></h1><p id="szoveg"></p><a class="gomb" id="tovabb">Vissza az Elteszembe</a><p class="halk">Ha a gomb nem nyitja meg az appot, nézd meg, hogy az Elteszem telepítve van-e ezen a telefonon.</p></main>
+<main id="rolunk"><h1>Elteszem</h1><p>Személyes használatra készült költéskövető app Androidra. A Revolut jóváhagyása után ez az oldal vezet vissza az appba.</p>
+<h2>Adatvédelem</h2><p>A tételek az Enable Bankingtől közvetlenül a telefonra érkeznek, és csak ott tárolódnak. Ez az oldal nem tárol és nem továbbít adatot, nem használ sütit vagy látogatásmérést. A jóváhagyás után a címében egy rövid ideig érvényes, egyszeri kód szerepel, amely a telefonon őrzött kulcs nélkül nem használható. Az oldalt a GitHub szolgálja ki.</p>
+<h2>Feltételek</h2><p>Az app a tulajdonosa saját számláinak követésére való, felelősségvállalás nélkül. Csak olvassa a számlaadatokat, fizetést nem indít.</p></main>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search), state = p.get('state'), code = p.get('code'), hiba = p.get('error');
+  if (!state || !(code || hiba)) return;
+  var q = 'state=' + encodeURIComponent(state) + (code ? '&code=' + encodeURIComponent(code) : '&error=' + encodeURIComponent(hiba));
+  var link = 'intent://bank?' + q + '#Intent;scheme=elteszem;package=hu.sajat.elteszem;end';
+  document.getElementById('cim').textContent = code ? 'Jóváhagyva' : 'A jóváhagyás elmaradt';
+  document.getElementById('szoveg').textContent = code ? 'Már csak vissza kell lépned az appba, ott fejeződik be a kapcsolódás.' : 'Lépj vissza az appba, onnan újra elindíthatod.';
+  document.getElementById('tovabb').href = link;
+  document.getElementById('rolunk').hidden = true; document.getElementById('vissza').hidden = false;
+  history.replaceState(null, '', location.pathname); // a kód ne maradjon az előzményekben
+})();
+</script>
+</body></html>
